@@ -8,7 +8,7 @@ window.SOPHIA_CONFIG = Object.freeze({
   // Formspree: cole a URL pública do formulário criado na SUA conta.
   // Formato: https://formspree.io/f/SEU_ID (não é uma chave secreta).
   // Destinatário a configurar no painel: contato@starmindai.ai.
-  // Vazio: a página /leads/ não envia; o formulário antigo mantém o FormSubmit.
+  // Vazio: os dois formulários usam o FormSubmit para contato@starmindai.ai.
   formspreeEndpoint: "",
 
   // Meta: ID numérico do Pixel. Exemplo de formato: "123456789012345".

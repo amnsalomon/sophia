@@ -75,10 +75,11 @@
       });
       return true;
     },
-    formAttempt(formId) {
+    formAttempt(formId, expectsReturn = !formId) {
       if (!allowed) return;
-      if (!formId) write('sessionStorage', PENDING, String(Date.now()));
-      event('contact_form_submit_attempt', 'ContactFormSubmitAttempt', { form_id: formId || 'contact-form' });
+      const id = formId || 'contact-form';
+      if (expectsReturn) write('sessionStorage', PENDING, `${Date.now()}:${id}`);
+      event('contact_form_submit_attempt', 'ContactFormSubmitAttempt', { form_id: id });
     }
   });
   // Conversão no retorno do formulário: exige tentativa recente nesta mesma aba.
@@ -86,10 +87,12 @@
   function formReturn() {
     if (!/\/obrigado\.html$/.test(location.pathname)) return;
     const raw = read('sessionStorage', PENDING);
-    const age = Date.now() - Number(raw);
+    // Os registros anteriores trazem só o horário e pertencem ao formulário principal.
+    const [timestamp, formId = 'contact-form'] = (raw || '').split(':');
+    const age = Date.now() - Number(timestamp);
     remove('sessionStorage', PENDING);
-    if (allowed && raw && age >= 0 && age < 30 * 60 * 1000) {
-      event('generate_lead', 'Lead', { form_id: 'contact-form', conversion_source: 'formsubmit_return' }, true);
+    if (allowed && raw && age >= 0 && age < 30 * 60 * 1000 && ['contact-form', 'leads-form'].includes(formId)) {
+      event('generate_lead', 'Lead', { form_id: formId, conversion_source: 'formsubmit_return' }, true);
     }
   }
   let formStarted = false;
@@ -103,7 +106,7 @@
     const link = ev.target.closest('a[href]');
     if (link) {
       let url; try { url = new URL(link.href, location.href); } catch { return; }
-      if (url.origin === 'https://painelcliente.starmindai.ai' && url.pathname === '/agendamento') {
+      if (url.origin === 'https://cliente.starmindai.ai' && url.pathname === '/agendamento') {
         trackOncePerClick('schedule', () => event('schedule_click', 'ScheduleClick', { placement: link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : link.closest('.hero') ? 'hero' : 'content' }));
       } else if (url.hostname === 'wa.me') {
         trackOncePerClick('whatsapp', () => event('whatsapp_click', 'Contact', { contact_method: 'whatsapp' }, true));
@@ -146,7 +149,12 @@
   preferences.type = 'button'; preferences.className = 'cookie-preferences';
   preferences.textContent = 'Preferências de cookies';
   (document.querySelector('.copyright') || document.querySelector('main') || document.body).appendChild(preferences);
-  preferences.addEventListener('click', () => { banner.hidden = false; banner.querySelector('button').focus(); });
+  let openedFromPreferences = false;
+  preferences.addEventListener('click', () => {
+    openedFromPreferences = true;
+    banner.hidden = false;
+    banner.querySelector('button').focus({ preventScroll: true });
+  });
   banner.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click', () => {
     choice = button.dataset.choice;
     write('localStorage', CONSENT, choice);
@@ -163,7 +171,8 @@
         location.reload();
       }
     }
-    preferences.focus();
+    if (openedFromPreferences) preferences.focus({ preventScroll: true });
+    openedFromPreferences = false;
   }));
   if (choice === 'accepted') { allowed = true; initialize(); }
   else if (choice !== 'rejected') banner.hidden = false;

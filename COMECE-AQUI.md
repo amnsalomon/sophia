@@ -4,9 +4,9 @@
 
 O ZIP contém o site principal e todas as imagens anteriores, a nova página de campanha e o agradecimento. O domínio permanece `sophia.starmindai.ai`. A seção “Por trás da SophIA” tem um link em destaque para conhecer a StarMind; o link também está no rodapé da página de leads e do agradecimento.
 
-## O que falta para ativar
+## Configuração dos envios
 
-Não foram fornecidos o endereço do formulário na sua conta Formspree nem os identificadores da conversão do Google Ads. Esses campos estão vazios em `config.js`. O site foi preparado, mas a captação na nova página e a conversão do Google Ads precisam desses dados antes da campanha.
+Os formulários da página principal e de `/leads/` usam o FormSubmit para enviar os contatos a `contato@starmindai.ai`. O destinatário precisa estar ativado no serviço, conforme o procedimento em `LEIA-ME.md`. O Formspree e a conversão direta do Google Ads são opcionais e podem ser configurados em `config.js`.
 
 ### 1. Formspree
 
@@ -18,7 +18,7 @@ Não foram fornecidos o endereço do formulário na sua conta Formspree nem os i
 
 O visitante não precisa criar conta nem confirmar e-mail. A confirmação inicial acima é do destinatário do formulário. A configuração de spam é documentada em [reCAPTCHA settings](https://help.formspree.io/articles/form-and-project-settings/recaptcha-settings) e [Honeypot spam filtering](https://help.formspree.io/articles/building-your-form/honeypot-spam-filtering).
 
-Ao preencher `formspreeEndpoint`, o formulário da página principal também passa a usar o Formspree, com o mesmo visual. Enquanto esse campo estiver vazio, o formulário principal mantém seu fluxo anterior pelo FormSubmit. A nova página `/leads/` mostra uma alternativa pelo WhatsApp e não simula envio ou conversão.
+Com um `formspreeEndpoint` válido e o JavaScript ativo, os dois formulários passam a usar o Formspree. O WhatsApp continua disponível nas duas páginas.
 
 ### 2. Google Ads
 
@@ -38,10 +38,10 @@ Se já usa Meta Pixel e Google Analytics, preserve seus valores em `metaPixelId`
 
 - `/`: site principal preservado, com agendamento externo e todos os conteúdos anteriores.
 - `/leads/`: apresentação curta, imagem da SophIA, mais de 600 mil entrevistas, formulário de nome, telefone/WhatsApp, e-mail e empresa opcional.
-- `/leads/obrigado/`: confirma o contato quando há registro recente de envio aceito e oferece a agenda disponível em `https://painelcliente.starmindai.ai/agendamento`.
-- `/obrigado.html`: permanece para o retorno do FormSubmit anterior.
+- `/leads/obrigado/`: confirma o contato quando há registro recente de envio aceito e oferece a agenda disponível em `https://cliente.starmindai.ai/agendamento?empresa=STAR`.
+- `/obrigado.html`: página de retorno dos dois formulários pelo FormSubmit.
 
-A captação envia nome, telefone, e-mail, empresa, página de origem e um identificador aleatório do envio para o Formspree. Com a medição opcional aceita, inclui também os parâmetros de campanha presentes na página (UTMs e identificadores de clique do Google). Nenhum dos dados pessoais do formulário é enviado como parâmetro dos eventos de analytics ou pixel.
+Quando o Formspree está configurado, recebe nome, telefone, e-mail, empresa, página de origem e um identificador aleatório do envio. Com a medição opcional aceita, o envio inclui também os parâmetros de campanha presentes na página (UTMs e identificadores de clique do Google). Nenhum dos dados pessoais do formulário é enviado como parâmetro dos eventos de analytics ou pixel.
 
 Os campos continuam preenchidos em caso de falha. O botão impede duplo envio durante a requisição. Não há reenvio automático em falhas de rede: uma interrupção pode acontecer depois de o servidor receber o contato. O sucesso significa aceite pelo serviço, não comprovação de entrega à caixa de entrada.
 
@@ -55,6 +55,7 @@ As tags de Google e Meta carregam apenas após a aceitação das preferências o
 |---|---|---|---|
 | Início do preenchimento | `contact_form_start` | `ContactFormStart` | Não |
 | Tentativa de envio | `contact_form_submit_attempt` | `ContactFormSubmitAttempt` | Não |
+| Retorno pelo FormSubmit após tentativa recente | `generate_lead` | `Lead` | Não |
 | Contato confirmado pelo Formspree | `generate_lead` | `Lead` | `conversion` |
 | Clique para abrir agenda | `schedule_click` | `ScheduleClick` | Não |
 | Clique no WhatsApp | `whatsapp_click` | `Contact` | Não |
@@ -65,6 +66,6 @@ Clique na agenda não significa agendamento concluído. Esta entrega não altera
 
 Extraia o ZIP e copie todo o conteúdo para a raiz do repositório do site SophIA. Mantenha a estrutura da pasta `leads`, com seu `index.html` e sua pasta `obrigado`. O GitHub Pages resolve esses caminhos como páginas estáticas; não há servidor de aplicação ou etapa de compilação.
 
-O arquivo `CNAME` conserva o domínio SophIA. O `sitemap.xml` inclui somente a página principal e a página de leads. As duas páginas de agradecimento têm `noindex`.
+O arquivo `CNAME` conserva o domínio SophIA. O `sitemap.xml` inclui a página principal, a página de leads, os contatos e o mapa do site. As duas páginas de agradecimento têm `noindex`.
 
 Antes de ativar a campanha, confirme o envio no Formspree, o recebimento do e-mail e a conversão na ferramenta de diagnóstico do Google. A validação desta entrega cobriu os arquivos, os links, a preservação do site e cenários simulados de envio; não houve acesso à sua conta Formspree ou ao Google Ads, nem envio de e-mail real.

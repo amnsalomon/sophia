@@ -1,4 +1,4 @@
-> **Atualização com página de leads:** comece pelo arquivo `COMECE-AQUI.md`. Ele explica o Formspree e a conversão do Google Ads. As instruções de FormSubmit abaixo se aplicam apenas ao formulário anterior, mantido como alternativa enquanto o Formspree não for configurado.
+> Comece pelo arquivo `COMECE-AQUI.md` para configurar o Formspree e a conversão do Google Ads. As instruções de FormSubmit abaixo se aplicam tanto à página principal quanto a `/leads/` quando o Formspree está desativado.
 
 # SophIA — site estático para GitHub Pages
 
@@ -12,13 +12,13 @@ Página institucional criada a partir da apresentação “Novo Modelo de Propos
 4. Em **Build and deployment → Source**, selecione **Deploy from a branch**.
 5. Escolha a branch em que colocou os arquivos, normalmente `main`, e a pasta **/(root)**. Salve e aguarde a publicação.
 
-Não é necessário instalar Node, executar npm ou configurar servidor. A página funciona em domínio próprio e em subpastas do GitHub Pages. O arquivo `.nojekyll` foi incluído. Se o repositório existente já tem um arquivo `CNAME`, preserve-o; este pacote não modifica o domínio ou o DNS do site atual.
+Não é necessário instalar Node, executar npm ou configurar servidor. A página funciona em domínio próprio e em subpastas do GitHub Pages. Se o repositório existente já tem um arquivo `CNAME`, preserve-o; este pacote não modifica o domínio ou o DNS do site atual.
 
 Guia oficial: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
 ## Agendamento direto
 
-Os quatro links de demonstração (menu, chamada principal, Banco de Talentos e rodapé) abrem https://painelcliente.starmindai.ai/agendamento em nova aba, para o visitante escolher um horário disponível. O formulário é independente, com o botão “Enviar contato”, e continua encaminhando os dados ao e-mail contato@starmindai.ai.
+Os quatro links de demonstração (menu, chamada principal, Banco de Talentos e rodapé) abrem https://cliente.starmindai.ai/agendamento?empresa=STAR em nova aba, para o visitante escolher um horário disponível. O formulário é independente, com o botão “Enviar contato”, e continua encaminhando os dados ao e-mail contato@starmindai.ai.
 
 ## ATIVAÇÃO OBRIGATÓRIA DO FORMULÁRIO
 
@@ -52,7 +52,7 @@ Documentação consultada:
 - Destaques para entrevistas por voz, CORE10, score, relatórios, Banco de Talentos e SophIA Analytics.
 - Cinco etapas de recrutamento, indicadores, depoimento da apresentação, mídia, equipe e perguntas frequentes.
 - Cinco vídeos originais do site atual. Os players do YouTube só são carregados após o clique, com domínio `youtube-nocookie.com` e links alternativos para abrir no YouTube. A reprodução depende de cada vídeo permanecer disponível e permitir incorporação.
-- WhatsApp https://wa.me/551140409152 nos botões “Fale conosco”.
+- WhatsApp https://wa.me/551140401952 nos botões “Fale conosco”.
 - Rodapé com StarMind, Escritórios, Privacidade, Instagram, LinkedIn e contato. Acessos ao painel, entrevista, integração e Portal de Vagas preservados.
 - Formulário e página de agradecimento.
 - Favicon, título, descrição e informações básicas de compartilhamento.
@@ -117,7 +117,7 @@ O código acima ilustra onde preencher; use os identificadores reais. No pacote,
 | Seleção de recurso na mandala por clique | `FeatureSelect` (personalizado) | `feature_select` |
 | Clique no Portal de Vagas | `JobPortalClick` (personalizado) | `job_portal_click` |
 
-**Agenda:** o site mede a abertura da agenda. Não dispara `Schedule` nem afirma que uma reunião foi marcada. A conversão de agendamento concluído precisa ser implementada em `painelcliente.starmindai.ai`, na confirmação do agendamento, usando os identificadores correspondentes. Esse sistema não foi alterado nesta entrega.
+**Agenda:** o site mede a abertura da agenda. Não dispara `Schedule` nem afirma que uma reunião foi marcada. A conversão de agendamento concluído precisa ser implementada em `cliente.starmindai.ai`, na confirmação do agendamento, usando os identificadores correspondentes. Esse sistema não foi alterado nesta entrega.
 
 **Formulário:** `Lead`/`generate_lead` exige uma tentativa válida iniciada na mesma aba nos últimos 30 minutos e o retorno a `obrigado.html`. O marcador é consumido uma vez; abrir diretamente ou atualizar a página não gera outro lead. Esse evento é uma indicação de conclusão do fluxo do formulário, não uma confirmação de entrega na caixa de e-mail. O FormSubmit continua precisando da ativação descrita acima. Se o navegador bloquear o armazenamento da sessão, não será emitido esse lead.
 

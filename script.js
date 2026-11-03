@@ -68,17 +68,18 @@ document.querySelectorAll('[data-video]').forEach(cover => {
 });
 // Formulário HTML nativo: mantém a proteção reCAPTCHA padrão do FormSubmit.
 // Confirmação inicial do destinatário é obrigatória. Consulte LEIA-ME.md.
-const form = document.querySelector('#contact-form');
+const form = document.querySelector('#contact-form, [data-lead-form]');
 if (form && !form.hasAttribute('data-formspree-active')) {
   const phone = form.querySelector('#phone');
   const name = form.querySelector('#name');
   const email = form.querySelector('#email');
-  const status = document.querySelector('#form-status');
+  const status = form.querySelector('.form-status');
   const submit = form.querySelector('[type="submit"]');
   const initialButton = submit.innerHTML;
   function configureReturn() {
     if (/^https?:$/.test(location.protocol)) {
-      form.elements._next.value = new URL('obrigado.html', location.href).href;
+      const thanksPath = form.hasAttribute('data-lead-form') ? '../obrigado.html' : 'obrigado.html';
+      form.elements._next.value = new URL(thanksPath, location.href).href;
       form.elements.Origem.value = location.origin + location.pathname;
     }
   }
@@ -100,7 +101,7 @@ if (form && !form.hasAttribute('data-formspree-active')) {
       return;
     }
     configureReturn();
-    window.SophiaTracking?.formAttempt();
+    window.SophiaTracking?.formAttempt(form.id, true);
     submit.disabled = true;
     submit.textContent = 'Continuando para o envio…';
     status.textContent = 'Aguarde a confirmação na próxima tela.';

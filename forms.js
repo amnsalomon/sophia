@@ -31,14 +31,8 @@
     const status = form.querySelector('.form-status');
     const button = form.querySelector('[type="submit"]');
     const success = document.querySelector('#lead-inline-success');
-    if (!configured && !landing) return; // O formulário anterior continua operacional.
+    if (!configured) return; // O action do HTML mantém o envio nativo pelo FormSubmit.
     form.setAttribute('data-formspree-active', '');
-    if (!configured) {
-      button.disabled = true;
-      status.textContent = 'O formulário está temporariamente indisponível. Fale com nossa equipe pelo WhatsApp abaixo.';
-      form.addEventListener('submit', event => event.preventDefault());
-      return;
-    }
     form.action = endpoint;
     button.disabled = false;
     const note = form.querySelector('.form-note');
