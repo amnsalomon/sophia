@@ -143,7 +143,7 @@
   banner.className = 'cookie-banner';
   banner.setAttribute('aria-label', 'Preferências de cookies');
   banner.hidden = true;
-  banner.innerHTML = '<div><strong>Sua privacidade importa.</strong><p>Podemos usar cookies de medição e marketing para entender o uso do site e melhorar nossas campanhas? <a href="https://privacy.starmindai.ai/" target="_blank" rel="noopener noreferrer">Política de privacidade</a></p></div><div class="cookie-actions"><button type="button" data-choice="rejected">Recusar opcionais</button><button type="button" data-choice="accepted">Aceitar opcionais</button></div>';
+  banner.innerHTML = '<div><strong>Sua privacidade importa.</strong><p>Podemos usar cookies de medição e marketing para entender o uso do site e melhorar nossas campanhas? <a href="https://starmindai.ai/privacy.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a></p></div><div class="cookie-actions"><button type="button" data-choice="rejected">Recusar opcionais</button><button type="button" data-choice="accepted">Aceitar opcionais</button></div>';
   document.body.appendChild(banner);
   const preferences = document.createElement('button');
   preferences.type = 'button'; preferences.className = 'cookie-preferences';

@@ -75,7 +75,7 @@
       data.set('_gotcha', ''); data.set('lead_id', id);
       data.set('Origem', location.origin + location.pathname);
       data.set('Solicitacao', 'Conhecer a SophIA e receber contato comercial.');
-      data.set('Aviso_de_privacidade', 'https://privacy.starmindai.ai/');
+      data.set('Aviso_de_privacidade', 'https://starmindai.ai/privacy.html');
       if (permitted()) {
         const params = new URLSearchParams(location.search);
         for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid']) {
