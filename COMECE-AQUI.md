@@ -37,7 +37,7 @@ Se já usa Meta Pixel e Google Analytics, preserve seus valores em `metaPixelId`
 ## Como funciona o fluxo
 
 - `/`: site principal preservado, com agendamento externo e todos os conteúdos anteriores.
-- `/leads/`: apresentação curta, imagem da SophIA, mais de 600 mil entrevistas, formulário de nome, telefone/WhatsApp, e-mail e empresa opcional.
+- `/leads/`: apresentação curta, imagem da SophIA, mais de 700 mil entrevistas, formulário de nome, telefone/WhatsApp, e-mail e empresa opcional.
 - `/leads/obrigado/`: confirma o contato quando há registro recente de envio aceito e oferece a agenda disponível em `https://cliente.starmindai.ai/agendamento?empresa=STAR`.
 - `/obrigado.html`: página de retorno dos dois formulários pelo FormSubmit.
 
