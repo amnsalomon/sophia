@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sophia.starmindai.ai/</loc></url>
-  <url><loc>https://sophia.starmindai.ai/leads/</loc></url>
-  <url><loc>https://sophia.starmindai.ai/contato/</loc></url>
-  <url><loc>https://sophia.starmindai.ai/mapa-do-site/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://sophia.starmindai.ai/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://sophia.starmindai.ai/"/><xhtml:link rel="alternate" hreflang="en" href="https://sophia.starmindai.ai/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sophia.starmindai.ai/"/></url>
+  <url><loc>https://sophia.starmindai.ai/en/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://sophia.starmindai.ai/"/><xhtml:link rel="alternate" hreflang="en" href="https://sophia.starmindai.ai/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sophia.starmindai.ai/"/></url>
+  <url><loc>https://sophia.starmindai.ai/leads/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://sophia.starmindai.ai/leads/"/><xhtml:link rel="alternate" hreflang="en" href="https://sophia.starmindai.ai/en/leads/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sophia.starmindai.ai/leads/"/></url>
+  <url><loc>https://sophia.starmindai.ai/en/leads/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://sophia.starmindai.ai/leads/"/><xhtml:link rel="alternate" hreflang="en" href="https://sophia.starmindai.ai/en/leads/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sophia.starmindai.ai/leads/"/></url>
+  <url><loc>https://sophia.starmindai.ai/contato/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://sophia.starmindai.ai/contato/"/><xhtml:link rel="alternate" hreflang="en" href="https://sophia.starmindai.ai/en/contato/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sophia.starmindai.ai/contato/"/></url>
+  <url><loc>https://sophia.starmindai.ai/en/contato/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://sophia.starmindai.ai/contato/"/><xhtml:link rel="alternate" hreflang="en" href="https://sophia.starmindai.ai/en/contato/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sophia.starmindai.ai/contato/"/></url>
+  <url><loc>https://sophia.starmindai.ai/mapa-do-site/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://sophia.starmindai.ai/mapa-do-site/"/><xhtml:link rel="alternate" hreflang="en" href="https://sophia.starmindai.ai/en/mapa-do-site/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sophia.starmindai.ai/mapa-do-site/"/></url>
+  <url><loc>https://sophia.starmindai.ai/en/mapa-do-site/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://sophia.starmindai.ai/mapa-do-site/"/><xhtml:link rel="alternate" hreflang="en" href="https://sophia.starmindai.ai/en/mapa-do-site/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sophia.starmindai.ai/mapa-do-site/"/></url>
 </urlset>

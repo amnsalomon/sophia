@@ -141,13 +141,16 @@
   // Sem IDs, não há banner. Com IDs, nada externo carrega antes da escolha.
   const banner = document.createElement('section');
   banner.className = 'cookie-banner';
-  banner.setAttribute('aria-label', 'Preferências de cookies');
+  banner.setAttribute('aria-label', (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'Cookie preferences' : 'Preferências de cookies');
   banner.hidden = true;
-  banner.innerHTML = '<div><strong>Sua privacidade importa.</strong><p>Podemos usar cookies de medição e marketing para entender o uso do site e melhorar nossas campanhas? <a href="https://starmindai.ai/privacy.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a></p></div><div class="cookie-actions"><button type="button" data-choice="rejected">Recusar opcionais</button><button type="button" data-choice="accepted">Aceitar opcionais</button></div>';
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  banner.innerHTML = EN
+    ? '<div><strong>Your privacy matters.</strong><p>May we use measurement and marketing cookies to understand how the site is used and improve our campaigns? <a href="https://starmindai.ai/en/legal.html#cookies" target="_blank" rel="noopener noreferrer">Privacy information</a></p></div><div class="cookie-actions"><button type="button" data-choice="rejected">Reject optional</button><button type="button" data-choice="accepted">Accept optional</button></div>'
+    : '<div><strong>Sua privacidade importa.</strong><p>Podemos usar cookies de medição e marketing para entender o uso do site e melhorar nossas campanhas? <a href="https://starmindai.ai/privacy.html" target="_blank" rel="noopener noreferrer">Política de privacidade</a></p></div><div class="cookie-actions"><button type="button" data-choice="rejected">Recusar opcionais</button><button type="button" data-choice="accepted">Aceitar opcionais</button></div>';
   document.body.appendChild(banner);
   const preferences = document.createElement('button');
   preferences.type = 'button'; preferences.className = 'cookie-preferences';
-  preferences.textContent = 'Preferências de cookies';
+  preferences.textContent = EN ? 'Cookie preferences' : 'Preferências de cookies';
   (document.querySelector('.copyright') || document.querySelector('main') || document.body).appendChild(preferences);
   let openedFromPreferences = false;
   preferences.addEventListener('click', () => {

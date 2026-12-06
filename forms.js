@@ -1,6 +1,8 @@
 'use strict';
 (() => {
   const RECEIPT = 'sophia_confirmed_lead_v1';
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const L = (pt, en) => (EN ? en : pt);
   const CONSENT = 'sophia_marketing_choice_v1';
   const endpoint = (window.SOPHIA_CONFIG?.formspreeEndpoint || '').trim();
   const configured = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]{6,32}$/.test(endpoint) && !/SEU_ID|YOUR|EXAMPLE/i.test(endpoint);
@@ -36,7 +38,7 @@
     form.action = endpoint;
     button.disabled = false;
     const note = form.querySelector('.form-note');
-    if (note) note.textContent = '* Campos obrigatórios. Envie seu contato sem sair do site.';
+    if (note) note.textContent = L('* Campos obrigatórios. Envie seu contato sem sair do site.', '* Required fields. Send your details without leaving the site.');
     const name = form.querySelector('#name');
     const phone = form.querySelector('#phone');
     const email = form.querySelector('#email');
@@ -45,9 +47,9 @@
     let pending = false;
     let completed = false;
     function validate() {
-      name.setCustomValidity(name.value.trim().length >= 2 ? '' : 'Informe seu nome.');
+      name.setCustomValidity(name.value.trim().length >= 2 ? '' : L('Informe seu nome.', 'Please enter your name.'));
       const digits = phone.value.replace(/\D/g, '');
-      phone.setCustomValidity(digits.length >= 10 && digits.length <= 15 ? '' : 'Informe um telefone com DDD, entre 10 e 15 dígitos.');
+      phone.setCustomValidity(digits.length >= 10 && digits.length <= 15 ? '' : L('Informe um telefone com DDD, entre 10 e 15 dígitos.', 'Enter a phone number with area code (and country code if outside Brazil), 10 to 15 digits.'));
     }
     [name, phone].forEach(field => field.addEventListener('input', validate));
     form.addEventListener('submit', async event => {
@@ -57,25 +59,26 @@
       validate();
       if (!form.reportValidity()) return;
       if (location.protocol === 'file:') {
-        status.textContent = 'Para enviar, acesse o site publicado ou fale pelo WhatsApp.';
+        status.textContent = L('Para enviar, acesse o site publicado ou fale pelo WhatsApp.', 'To send, use the published site or contact us on WhatsApp.');
         return;
       }
       const honeypot = form.querySelector('[name="_gotcha"], [name="_honey"]');
-      if (honeypot?.value) { status.textContent = 'Não foi possível enviar. Recarregue a página e tente novamente.'; return; }
+      if (honeypot?.value) { status.textContent = L('Não foi possível enviar. Recarregue a página e tente novamente.', 'We could not send your details. Reload the page and try again.'); return; }
       pending = true; button.disabled = true;
-      button.textContent = 'Enviando…'; form.setAttribute('aria-busy', 'true');
-      status.textContent = 'Estamos enviando seu contato. Aguarde a confirmação.';
+      button.textContent = L('Enviando…', 'Sending…'); form.setAttribute('aria-busy', 'true');
+      status.textContent = L('Estamos enviando seu contato. Aguarde a confirmação.', 'Sending your details. Please wait for confirmation.');
       const source = landing ? 'leads' : 'homepage';
       window.SophiaTracking?.formAttempt(form.id);
       const id = globalThis.crypto?.randomUUID?.() || `lead-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const data = new FormData();
       data.set('name', name.value); data.set('email', email.value);
       data.set('Telefone_WhatsApp', phone.value.trim()); data.set('Empresa', company.value.trim());
-      data.set('_subject', `SophIA | Novo contato — ${landing ? 'Página de leads' : 'Site principal'}`);
+      data.set('_subject', `SophIA | Novo contato — ${landing ? 'Página de leads' : 'Site principal'}${EN ? ' (inglês)' : ''}`);
       data.set('_gotcha', ''); data.set('lead_id', id);
       data.set('Origem', location.origin + location.pathname);
       data.set('Solicitacao', 'Conhecer a SophIA e receber contato comercial.');
       data.set('Aviso_de_privacidade', 'https://starmindai.ai/privacy.html');
+      if (EN) data.set('Idioma', 'Inglês');
       if (permitted()) {
         const params = new URLSearchParams(location.search);
         for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid']) {
@@ -90,14 +93,14 @@
         const payload = await response.json().catch(() => null);
         if (!response.ok || payload?.ok !== true || payload?.errors?.length) {
           status.textContent = response.status === 429
-            ? 'O envio está temporariamente indisponível. Tente novamente mais tarde ou fale pelo WhatsApp.'
-            : 'Não foi possível confirmar o envio. Seus dados continuam preenchidos. Tente novamente ou fale pelo WhatsApp.';
+            ? L('O envio está temporariamente indisponível. Tente novamente mais tarde ou fale pelo WhatsApp.', 'Sending is temporarily unavailable. Please try again later or contact us on WhatsApp.')
+            : L('Não foi possível confirmar o envio. Seus dados continuam preenchidos. Tente novamente ou fale pelo WhatsApp.', 'We could not confirm that your details were sent. Your information is still filled in. Please try again or contact us on WhatsApp.');
           return;
         }
         completed = true;
-        button.textContent = 'Contato enviado';
+        button.textContent = L('Contato enviado', 'Details sent');
         const receipt = { id, at: Date.now(), source, consentAtSubmission: permitted(), measured: false };
-        status.textContent = 'Seu contato foi recebido. Obrigado pelo interesse na SophIA!';
+        status.textContent = L('Seu contato foi recebido. Obrigado pelo interesse na SophIA!', 'We received your details. Thank you for your interest in SophIA!');
         form.reset();
         if (saveReceipt(receipt)) {
           const destination = new URL(landing ? 'obrigado/' : 'leads/obrigado/', location.href);
@@ -108,8 +111,8 @@
         }
       } catch (error) {
         status.textContent = error.name === 'AbortError'
-          ? 'A confirmação demorou mais que o esperado. Não foi possível verificar o envio. Você pode tentar novamente ou falar pelo WhatsApp.'
-          : 'Não foi possível confirmar o envio. Verifique sua conexão e tente novamente. Seus dados continuam preenchidos.';
+          ? L('A confirmação demorou mais que o esperado. Não foi possível verificar o envio. Você pode tentar novamente ou falar pelo WhatsApp.', 'Confirmation is taking longer than expected and we could not verify that your details were sent. You can try again or contact us on WhatsApp.')
+          : L('Não foi possível confirmar o envio. Verifique sua conexão e tente novamente. Seus dados continuam preenchidos.', 'We could not confirm that your details were sent. Check your connection and try again. Your information is still filled in.');
       } finally {
         clearTimeout(timeout); pending = false; form.removeAttribute('aria-busy');
         if (!completed) { button.disabled = false; button.innerHTML = initialButton; }

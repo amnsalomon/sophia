@@ -1,0 +1,80 @@
+/* =============================================================
+   SophIA — i18n.css
+   Seletor de idioma (PT | EN) e aviso discreto de idioma.
+   Carregado depois de site-updates.css.
+   ============================================================= */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid #e2daef;
+    border-radius: 999px;
+    background: #fff;
+    flex-shrink: 0;
+}
+.lang-switch a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .06em;
+    color: var(--muted, #626276);
+    transition: background .2s, color .2s;
+}
+.lang-switch a:hover { color: var(--purple, #7050ed); background: #f4effc; }
+.lang-switch a[aria-current="true"] { background: var(--purple, #7050ed); color: #fff; }
+.lang-switch a:focus-visible { outline: 2px solid var(--purple, #7050ed); outline-offset: 2px; }
+
+/* Páginas internas: nome à esquerda; aviso e seletor à direita. */
+.lead-nav > .lead-header-note, .lead-nav > .text-link { margin-left: auto; }
+.lead-nav > .lang-switch { margin-left: 14px; }
+
+@media (max-width: 920px) {
+    .nav .lang-switch { order: 1; margin-left: auto; }
+    .nav .menu-toggle { order: 2; margin-left: -13px; }
+}
+@media (max-width: 640px) {
+    .lead-nav > .lead-header-note { display: none; }
+    .lead-nav > .text-link { font-size: .78rem; }
+}
+
+.lang-suggest {
+    position: fixed;
+    z-index: 60;
+    top: 102px;
+    right: 16px;
+    max-width: min(360px, calc(100vw - 32px));
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 12px 14px 16px;
+    background: #fff;
+    color: var(--ink, #20203f);
+    border: 1px solid #e6dcf3;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(43, 29, 69, .16);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+.lang-suggest p { margin: 0; color: var(--ink, #20203f); }
+.lang-suggest a { display: inline-block; margin-top: 4px; font-weight: 700; color: var(--purple, #7050ed); }
+.lang-suggest button {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #6b5f7a;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+.lang-suggest button:hover { background: #f4effc; }
+@media (max-width: 920px) { .lang-suggest { top: 88px; } }
+@media print { .lang-switch, .lang-suggest { display: none !important; } }

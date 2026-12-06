@@ -1,16 +1,19 @@
 'use strict';
 // Sem bibliotecas ou dependências de build. Medição configurada separadamente em config.js.
+// Idioma da página: pt-BR por padrão; en nas páginas de /en/.
+const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+const L = (pt, en) => (EN ? en : pt);
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 function closeMenu() {
   navigation?.classList.remove('open');
   menuButton?.setAttribute('aria-expanded', 'false');
-  menuButton?.setAttribute('aria-label', 'Abrir menu');
+  menuButton?.setAttribute('aria-label', L('Abrir menu', 'Open menu'));
 }
 menuButton?.addEventListener('click', () => {
   const open = navigation.classList.toggle('open');
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  menuButton.setAttribute('aria-label', open ? L('Fechar menu', 'Close menu') : L('Abrir menu', 'Open menu'));
 });
 navigation?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => {
@@ -86,29 +89,29 @@ if (form && !form.hasAttribute('data-formspree-active')) {
   configureReturn();
   function validatePhone() {
     const digits = phone.value.replace(/\D/g, '');
-    phone.setCustomValidity(digits.length >= 10 && digits.length <= 15 ? '' : 'Informe um telefone com DDD, entre 10 e 15 dígitos.');
+    phone.setCustomValidity(digits.length >= 10 && digits.length <= 15 ? '' : L('Informe um telefone com DDD, entre 10 e 15 dígitos.', 'Enter a phone number with area code (and country code if outside Brazil), 10 to 15 digits.'));
   }
   phone.addEventListener('input', validatePhone);
-  name.addEventListener('input', () => name.setCustomValidity(name.value.trim().length >= 2 ? '' : 'Informe seu nome.'));
+  name.addEventListener('input', () => name.setCustomValidity(name.value.trim().length >= 2 ? '' : L('Informe seu nome.', 'Please enter your name.')));
   form.addEventListener('submit', event => {
     name.value = name.value.trim(); email.value = email.value.trim();
-    name.setCustomValidity(name.value.length >= 2 ? '' : 'Informe seu nome.');
+    name.setCustomValidity(name.value.length >= 2 ? '' : L('Informe seu nome.', 'Please enter your name.'));
     validatePhone();
     if (!form.checkValidity()) { event.preventDefault(); form.reportValidity(); return; }
     if (location.protocol === 'file:') {
       event.preventDefault();
-      status.textContent = 'O formulário funciona no site publicado. Para falar agora, use o WhatsApp ao lado.';
+      status.textContent = L('O formulário funciona no site publicado. Para falar agora, use o WhatsApp ao lado.', 'The form works on the published site. To talk now, use WhatsApp.');
       return;
     }
     configureReturn();
     window.SophiaTracking?.formAttempt(form.id, true);
     submit.disabled = true;
-    submit.textContent = 'Continuando para o envio…';
-    status.textContent = 'Aguarde a confirmação na próxima tela.';
+    submit.textContent = L('Continuando para o envio…', 'Sending…');
+    status.textContent = L('Aguarde a confirmação na próxima tela.', 'Please wait for confirmation on the next screen.');
     // Recupera o botão se o navegador não concluir a navegação.
     window.setTimeout(() => {
       submit.disabled = false; submit.innerHTML = initialButton;
-      status.textContent = 'Se o envio não abriu, tente novamente ou fale conosco pelo WhatsApp.';
+      status.textContent = L('Se o envio não abriu, tente novamente ou fale conosco pelo WhatsApp.', 'If nothing happened, please try again or contact us on WhatsApp.');
     }, 15000);
   });
   window.addEventListener('pageshow', () => {

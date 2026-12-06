@@ -145,3 +145,11 @@ Referências técnicas consultadas:
 ### Destaque da abertura
 
 A abertura passou a mostrar “Mais de 600 mil entrevistas realizadas” com maior destaque. A frase “Líder de mercado em recrutamento e seleção usando inteligência artificial” foi inserida como posicionamento solicitado pelo cliente; não representa verificação independente de participação de mercado.
+
+## Versão em inglês (dez/2026)
+
+- Todas as páginas têm versão em inglês em `en/` (mesma estrutura de pastas). O seletor **PT | EN** fica no cabeçalho, e cada página aponta para a equivalente no outro idioma (tags `hreflang` e `sitemap.xml`).
+- `i18n.js` guarda a escolha de idioma e sugere a outra versão a quem usa o navegador em outro idioma, sem redirecionar.
+- `script.js`, `forms.js` e `tracking.js` exibem mensagens em inglês quando a página tem `lang="en"`. Os contatos vindos do site em inglês chegam com "(inglês)" no assunto e na origem.
+- Os links jurídicos das páginas em inglês levam ao resumo em inglês da StarMind (`https://starmindai.ai/en/legal.html`).
+- **Ao alterar um texto em português, altere também a página correspondente em `en/`.**
