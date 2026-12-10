@@ -2,7 +2,6 @@
    SophIA — cultura.js
    - Assinatura Cultural: alterna Candidato A / B, anima o gráfico
      e atualiza a leitura (aderências e evidências).
-   - Simulador de rotatividade com os números do visitante.
    - Animação discreta da conversa via MCP.
    Sem bibliotecas. Funciona sem JavaScript com o estado inicial.
    ============================================================= */
@@ -10,7 +9,6 @@
   'use strict';
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isEN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
 
   /* ---------- Assinatura Cultural ---------- */
   var dataEl = document.getElementById('signature-data');
@@ -95,52 +93,6 @@
         btn.addEventListener('click', function () { select(btn); });
       });
     }
-  }
-
-  /* ---------- Simulador de rotatividade ---------- */
-  var sim = document.querySelector('[data-turnover]');
-  if (sim) {
-    var locale = sim.getAttribute('data-locale') || (isEN ? 'en-US' : 'pt-BR');
-    var currency = sim.getAttribute('data-currency') || (isEN ? 'USD' : 'BRL');
-    var money;
-    try { money = new Intl.NumberFormat(locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }); }
-    catch (e) { money = { format: function (n) { return String(Math.round(n)); } }; }
-    var int = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
-
-    var hires = sim.querySelector('#tv-hires');
-    var rate = sim.querySelector('#tv-rate');
-    var cost = sim.querySelector('#tv-cost');
-    var cut = sim.querySelector('#tv-cut');
-    var out = function (name) { return sim.querySelector('[data-out="' + name + '"]'); };
-    var T = isEN
-      ? { person: 'person', people: 'people', point: 'point', points: 'points' }
-      : { person: 'pessoa', people: 'pessoas', point: 'ponto', points: 'pontos' };
-
-    var num = function (el, min, max) {
-      var v = parseFloat(String(el.value).replace(',', '.'));
-      if (!isFinite(v)) v = 0;
-      return Math.min(max, Math.max(min, v));
-    };
-
-    var update = function () {
-      var h = num(hires, 0, 1000000);
-      var r = num(rate, 0, 100);
-      var c = num(cost, 0, 100000000);
-      var k = Math.min(num(cut, 0, 100), r);
-      var exits = h * r / 100;
-      var exitsRounded = Math.round(exits);
-      out('rate').textContent = int.format(r) + '%';
-      out('cut').textContent = int.format(k) + ' ' + (k === 1 ? T.point : T.points);
-      out('exits').textContent = int.format(exitsRounded) + ' ' + (exitsRounded === 1 ? T.person : T.people);
-      out('cost').textContent = money.format(exits * c);
-      out('save').textContent = money.format(h * k / 100 * c);
-    };
-    [hires, rate, cost, cut].forEach(function (el) {
-      if (!el) return;
-      el.addEventListener('input', update);
-      el.addEventListener('change', update);
-    });
-    if (hires && rate && cost && cut) update();
   }
 
   /* ---------- Conversa via MCP ---------- */
