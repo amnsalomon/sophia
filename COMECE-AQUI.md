@@ -6,7 +6,15 @@ O ZIP contém o site principal e todas as imagens anteriores, a nova página de 
 
 ## Configuração dos envios
 
-Os formulários da página principal e de `/leads/` usam o FormSubmit para enviar os contatos a `contato@starmindai.ai`. O destinatário precisa estar ativado no serviço, conforme o procedimento em `LEIA-ME.md`. O Formspree e a conversão direta do Google Ads são opcionais e podem ser configurados em `config.js`.
+**Desde 14/12/2026 os formulários são próprios (sem FormSubmit).** Os formulários da página principal (PT e EN) e de `/leads/` enviam para `/api/lead`, atendido pelo Cloudflare Worker `sophia-formulario` (código em `cloudflare/sophia-formulario.js`), nos dois endereços do site: `sophia.starmindai.ai` e o espelho `sophia.starmind.ia.br` (Worker `sophia-espelho`). O Worker:
+
+1. confere o antispam invisível do Cloudflare Turnstile (chave pública em `config.js` → `turnstileSiteKey`);
+2. envia o e-mail do lead pelo SendGrid para `contato@starmindai.ai` (ou para a lista em `MAIL_TO`, separada por vírgulas), com responder-para no e-mail do lead;
+3. guarda o lead no banco D1 `sophia-leads`, tabela `leads` (Cloudflare → Storage & databases → D1 → sophia-leads → Console: `SELECT * FROM leads ORDER BY criado_em DESC;`).
+
+Segredos ficam **só no Cloudflare** (Worker `sophia-formulario` → Settings → Variables and Secrets, tipo *Secret*): `SENDGRID_API_KEY` e `TURNSTILE_SECRET`. Nunca coloque essas chaves no `config.js` nem no GitHub. Sem as chaves, o lead não se perde: fica guardado no banco com `email_status = sem-chave`.
+
+Depois de um envio confirmado, o visitante vai para `/leads/obrigado/`, onde a conversão do Google Ads e o `Lead` da Meta são disparados uma única vez (com o consentimento de cookies aceito). Para voltar ao FormSubmit/Formspree, basta deixar `leadEndpoint` vazio em `config.js`. As seções abaixo sobre FormSubmit e Formspree ficam como referência.
 
 ### 1. Formspree
 

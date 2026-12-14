@@ -1,4 +1,4 @@
-> Comece pelo arquivo `COMECE-AQUI.md` para configurar o Formspree e a conversão do Google Ads. As instruções de FormSubmit abaixo se aplicam tanto à página principal quanto a `/leads/` quando o Formspree está desativado.
+> **Formulário próprio desde 14/12/2026:** os envios vão para `/api/lead` (Cloudflare Worker `sophia-formulario`, Turnstile, SendGrid e banco D1). Veja `COMECE-AQUI.md` → “Configuração dos envios”. As instruções de FormSubmit abaixo só valem se `leadEndpoint` for esvaziado em `config.js`.
 
 # SophIA — site estático para GitHub Pages
 

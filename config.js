@@ -5,7 +5,15 @@
  * Não coloque senhas, tokens de API ou o código completo do pixel aqui.
  */
 window.SOPHIA_CONFIG = Object.freeze({
-  // Formspree: cole a URL pública do formulário criado na SUA conta.
+  // Formulário próprio (Cloudflare Worker "sophia-formulario"): recebe o contato, envia o e-mail
+  // pelo SendGrid e guarda o lead no banco D1 "sophia-leads". Vazio: volta a usar Formspree/FormSubmit.
+  leadEndpoint: "/api/lead",
+
+  // Cloudflare Turnstile (antispam): chave PÚBLICA do site (não é segredo).
+  // A chave secreta fica só no Cloudflare, no Worker, como TURNSTILE_SECRET.
+  turnstileSiteKey: "0x4AAAAAAGvkiZuKIKrfrkv-",
+
+  // Formspree (alternativa, não usada enquanto leadEndpoint estiver preenchido).
   // Formato: https://formspree.io/f/SEU_ID (não é uma chave secreta).
   // Destinatário a configurar no painel: contato@starmindai.ai.
   // Vazio: os dois formulários usam o FormSubmit para contato@starmindai.ai.
