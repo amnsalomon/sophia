@@ -93,6 +93,10 @@
     remove('sessionStorage', PENDING);
     if (allowed && raw && age >= 0 && age < 30 * 60 * 1000 && ['contact-form', 'leads-form'].includes(formId)) {
       event('generate_lead', 'Lead', { form_id: formId, conversion_source: 'formsubmit_return' }, true);
+      // Google Ads: mesma regra do Lead acima (tentativa recente nesta aba, uma vez só).
+      if (adsId && adsLabel && window.gtag) window.gtag('event', 'conversion', {
+        send_to: `${adsId}/${adsLabel}`, transaction_id: `${formId}-${timestamp}`
+      });
     }
   }
   let formStarted = false;
